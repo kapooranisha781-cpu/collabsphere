@@ -31,17 +31,17 @@ const Projects = () => {
   const [filter, setFilter] = useState("all");
 
   // Handle both API response formats
-const projects = useMemo(() => {
-  if (Array.isArray(data)) {
-    return data;
-  }
+  const projects = useMemo(() => {
+    if (Array.isArray(data)) {
+      return data;
+    }
 
-  if (data && Array.isArray(data.projects)) {
-    return data.projects;
-  }
+    if (data && Array.isArray(data.projects)) {
+      return data.projects;
+    }
 
-  return [];
-}, [data]);
+    return [];
+  }, [data]);
 
   const visible = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -163,7 +163,7 @@ const projects = useMemo(() => {
             <div className="project-grid">
               {visible.map((project, index) => (
                 <ProjectCard
-                  key={project._id || project.id || `project-${index}`}
+                  key={project._id || `project-${index}`}
                   project={project}
                 />
               ))}
