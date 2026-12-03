@@ -12,18 +12,24 @@ const CreateProject = () => {
   const [form, setForm] = useState({ name: "", description: "" });
   const [submitting, setSubmitting] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const name = form.name.trim();
-    if (name.length < 3) return toast.error("Project name must be at least 3 characters");
+    if (name.length < 3)
+      return toast.error("Project name must be at least 3 characters");
 
     setSubmitting(true);
     try {
-      const { project } = await createProject({ name, description: form.description.trim() });
+      const { project } = await createProject({
+        name,
+        description: form.description.trim(),
+      });
+
       toast.success("Project created");
-      navigate(`/projects/${project.id}`);
+      navigate(`/projects/${project._id}`);
     } catch (error) {
       toast.error(getErrorMessage(error));
       setSubmitting(false);
@@ -38,13 +44,18 @@ const CreateProject = () => {
       <div className="page-header">
         <div>
           <h1>Create a new project</h1>
-          <p>Give your project a name. You can invite teammates after creating it.</p>
+          <p>
+            Give your project a name. You can invite teammates after creating
+            it.
+          </p>
         </div>
       </div>
 
       <form className="card create-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label className="form-label" htmlFor="name">Project name</label>
+          <label className="form-label" htmlFor="name">
+            Project name
+          </label>
           <input
             id="name"
             name="name"
@@ -57,7 +68,9 @@ const CreateProject = () => {
           <span className="char-count">{form.name.length}/80</span>
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="description">Description (optional)</label>
+          <label className="form-label" htmlFor="description">
+            Description (optional)
+          </label>
           <textarea
             id="description"
             name="description"
@@ -71,7 +84,9 @@ const CreateProject = () => {
           <span className="char-count">{form.description.length}/500</span>
         </div>
         <div className="create-actions">
-          <Link to="/projects" className="btn btn-secondary">Cancel</Link>
+          <Link to="/projects" className="btn btn-secondary">
+            Cancel
+          </Link>
           <button className="btn btn-primary" disabled={submitting}>
             {submitting ? "Creating..." : "Create project"}
           </button>
